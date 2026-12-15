@@ -125,6 +125,10 @@ pool.ntp.org {
 wordpress.org {
     import allow-domain
 }
+# Some plugin (e.g., WooCommerce) references this domain for downloads
+downloads.w.org {
+    import allow-domain
+}
 
 # GitHub-related domains
 github.com {
