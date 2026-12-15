@@ -16,6 +16,11 @@ wordfence.com {
     import allow-domain
 }
 
+# NOTE: playwright uses "storage.googleapis.com" for downloading browser binaries.
+# storage.googleapis.com {
+#     import allow-domain
+# }
+
 # End of user allowed domains
 
 # Visual Studio Code-related domains, see https://code.visualstudio.com/docs/setup/network
@@ -157,6 +162,11 @@ npmjs.com {
 
 # pnpm-related domains
 get.pnpm.io {
+    import allow-domain
+}
+
+# playwright-related domains
+cdn.playwright.dev {
     import allow-domain
 }
 
