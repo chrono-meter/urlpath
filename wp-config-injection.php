@@ -102,7 +102,7 @@ $GLOBALS['wp_filter']['cron_request'][10][] = array(
 /**
  * SMTP settings.
  */
-$GLOBALS['wp_filter']['phpmailer_init'][10][] = array(
+$GLOBALS['wp_filter']['phpmailer_init'][20][] = array(
 	'accepted_args' => 1,
 	'function'      => function ( $phpmailer ) {
 		$phpmailer->Host = 'smtp';
