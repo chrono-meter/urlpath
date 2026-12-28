@@ -12,7 +12,6 @@ A simple dev container template for WordPress plugin development.
 - Ready to use Playwright or Selenium (novnc)
 - Xdebug
 - phpinfo (http://localhost/phpinfo.php)
-- adminer (http://localhost/adminer.php)
 
 
 # How to use
@@ -40,7 +39,7 @@ A simple dev container template for WordPress plugin development.
  1. Create your project directory.
  1. Open terminal and `cd /path/to/your-project`.
  1. Clone this repository. `git clone https://github.com/chrono-meter/wp-plugin-devcontainer.git .devcontainer`
- 1. Create sub directories. `mkdir mysql wp-content`
+ 1. Create sub directories. `mkdir mariadb wp-content`
  1. Open your project directory in Visual Studio Code.
  1. Edit [wp-config-extra.php](wp-config-extra.php), [devcontainer.json](devcontainer.json), [docker-compose.yml](docker-compose.yml), [wordpress-base.Dockerfile](wordpress-base.Dockerfile) or others as necessary.
  1. Open dev container: `Ctrl+Shift+P` (Command pallete) → `Dev Containers: Open Folder in Container...`.
@@ -84,8 +83,16 @@ To check emails in your test, use [MailHog API v1](https://github.com/mailhog/Ma
  * [Find your favorite key bindings.](https://marketplace.visualstudio.com/search?target=VSCode&category=Keymaps&sortBy=Installs)
  * Reload apache (if you don't want to restart dev container): Run `/etc/init.d/apache2 reload` in dev container's console
 
+
+## Unable to download Playwright browser binary.
+Playwright uses "storage.googleapis.com" for downloading browser binaries. When you enabled controling outgoing connections, the default configuration will not allow connections to "storage.googleapis.com.". This is because of concerns regarding the significant scope of the impact.
+
+Please locate the lines related to `storage.googleapis.com` within [coredns.caddyfile](coredns.caddyfile) and uncomment them.
+
+
 ## Xdebug
- 1. Bookmark `javascript:(function() {document.cookie='XDEBUG_TRIGGER='+'VSCODE'+';path=/;';document.location.reload();setTimeout(function() {document.cookie='XDEBUG_TRIGGER='+''+';expires=Mon, 05 Jul 2000 00:00:00 GMT;path=/;';}, 100);})()`
+ 1. Install [Xdebug Helper by JetBrains](https://chromewebstore.google.com/detail/xdebug-helper-by-jetbrain/aoelhdemabeimdhedkidlnbkfhnhgnhm).
+     Alternatively, you can use this bookmark. (Though, nowadays, JavaScript saved in a bookmark cannot be executed directly...): `javascript:(function() {document.cookie='XDEBUG_TRIGGER='+'VSCODE'+';path=/;';document.location.reload();setTimeout(function() {document.cookie='XDEBUG_TRIGGER='+''+';expires=Mon, 05 Jul 2000 00:00:00 GMT;path=/;';}, 100);})()`
  2. Set breakpoint.
  3. Start Xdebug: `Shift+Alt+F9` or `Run and Debug` in Left sidebar → `Listen for Xdebug`
  4. Open WordPress page that you want to debug.
@@ -99,12 +106,21 @@ Do you get frustrated when your breakpoints don't work in Xdebug? First, calm do
  3. Do `` ping `php -r 'echo ini_get("xdebug.client_host");'` `` to check Xdebug client is reachable. 
  4. Finally, try to call `\xdebug_break();` on the breakpoint. If this method doesn't work then your Xdebug configuration is broken.
 
+### Triggering Xdebug in Visual Studio Code integrated browser.
+As of December 2026, there is no functionality to add values ​​to request headers.
+
+Please insert [`xdebug_break()`](https://xdebug.org/docs/all_functions#xdebug_break) at the line where you wish to trigger a breakpoint.
+
 
 ## I can't access http://localhost or https://localhost.
 Please check if another vscode or devcontainer is occupying the port 80/443.
 
 
-## wp db commands failed.
+## Configuration is not being reflected in CoreDNS.
+Try to rebuild devcontainer.
+
+
+## `wp db ...` commands failed.
 Add option `--defaults` for avoid [wp db commands add `--no-defaults` option](https://github.com/wp-cli/db-command/blob/v2.1.4/src/DB_Command.php#L2083-L2104).
 
 NOTE: This devcontainer adds `ssl-verify-server-cert=FALSE` into `/etc/mysql/conf.d/ignore-ssl.cnf`.
@@ -124,6 +140,7 @@ So, we need to activate it manually:
 wp plugin install --activate user-role-editor
 wp eval 'do_action("activate_user-role-editor/user-role-editor.php");'
 ```
+
 
 # Links
  * https://wordpress.org/plugins/tags/debug/

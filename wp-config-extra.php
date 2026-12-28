@@ -50,6 +50,7 @@ $GLOBALS['wp_filter']['enable_loading_object_cache_dropin'][ PHP_INT_MIN ][] = a
 // https://make.wordpress.org/core/2023/07/14/configuring-development-mode-in-6-3/
 define( 'WP_DEVELOPMENT_MODE', 'all' );  // core, plugin, theme, all
 // https://make.wordpress.org/core/2020/08/27/wordpress-environment-types/
+// WP_ENVIRONMENT_TYPE can also be set as an environment variable.
 define( 'WP_ENVIRONMENT_TYPE', 'local' );  // production (default), staging, development, local
 // https://developer.wordpress.org/advanced-administration/upgrade/upgrading/#constant-to-disable-all-updates
 define( 'AUTOMATIC_UPDATER_DISABLED', true );
