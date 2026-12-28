@@ -1,6 +1,6 @@
 include:
   - db-mariadb.docker-compose.yml
-  - adminer.docker-compose.yml
+  # - adminer.docker-compose.yml  # NOTE: This file uses "adminer:5.4.1", it contains a vulnerability and is not suitable for a production environment.
   - smtp-mailpit.docker-compose.yml
   - cron.docker-compose.yml
   - logging-dozzle.docker-compose.yml

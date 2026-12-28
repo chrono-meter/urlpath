@@ -12,7 +12,6 @@ A simple dev container template for WordPress plugin development.
 - Ready to use Playwright or Selenium (novnc)
 - Xdebug
 - phpinfo (http://localhost/phpinfo.php)
-- adminer (http://localhost/adminer.php)
 
 
 # How to use
